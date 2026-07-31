@@ -1,4 +1,4 @@
--- SQL init script for TinyLink
+-- SQL table creation for TinyLink
 
 CREATE TABLE links (
   short_code VARCHAR(8) NOT NULL UNIQUE,

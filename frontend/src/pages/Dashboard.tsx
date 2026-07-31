@@ -6,27 +6,15 @@ import axios from 'axios';
 
 // --- Configuration ---
 // Accessing environment variables
-const API_BASE_URL = (import.meta as any).env.VITE_API_URL || 'http://localhost:5000/api'; 
-const API_BASE_REDIRECT = (import.meta as any).env.VITE_API_REDIRECT || 'http://localhost:5000';
+const API_BASE_URL = (import.meta as any).env.VITE_API_URL || 'http://localhost:3000/api'; 
+const API_BASE_REDIRECT = (import.meta as any).env.VITE_API_REDIRECT || 'http://localhost:3000';
 
 // --- Types ---
 type LinkItem = {
     short_code: string;
-    target_url: string; // Using target_url as per your current definition
+    target_url: string;  
     total_clicks: number;
     last_clicked_time: string | null;
-    created_at: string; // Assuming this field is also returned
-}
-
-// Helper to convert fetch Response to JSON or throw error
-async function handleResponse<T>(response: Response): Promise<T> {
-    if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ error: 'Unknown server error' }));
-        throw { status: response.status, error: errorData.error || response.statusText };
-    }
-    // Handle 204 No Content for DELETE
-    if (response.status === 204) return {} as T; 
-    return response.json();
 }
 
 // --- Dashboard Component ---

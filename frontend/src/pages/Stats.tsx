@@ -15,7 +15,6 @@ interface LinkStats {
     target_url: string; 
     total_clicks: number; 
     last_clicked_time: string | null;
-    created_at: string; // Assuming this field is also returned by the API
 }
 
 // --- Stats Component ---
@@ -157,14 +156,6 @@ export default function Stats() {
                             {data.target_url}
                         </span>
                     </div>
-
-                    {/* Creation Time Row (Assuming created_at is available) */}
-                    {/* <div className="flex flex-col sm:flex-row justify-between items-start py-2">
-                        <strong className="text-gray-600 text-sm sm:w-1/4">Created At:</strong> 
-                         <span className="text-gray-800 text-sm sm:w-3/4 mt-1 sm:mt-0">
-                            {data.created_at ? new Date(data.created_at).toLocaleString() : 'N/A'}
-                        </span>
-                    </div> */}
                 </div>
                 
                 {/* Back to Dashboard Link */}

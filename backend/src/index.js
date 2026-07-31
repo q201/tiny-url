@@ -1,12 +1,12 @@
 require('dotenv').config();
-const express = require('express');
-const bodyParser = require('body-parser');
-const cors = require('cors');
-const { Pool } = require('pg');
+import express from 'express';
+import { json } from 'body-parser';
+import cors from 'cors';
+import { Pool } from 'pg';
 
 const app = express();
 app.use(cors());
-app.use(bodyParser.json());
+app.use(json());
 
 const PORT = process.env.PORT || 3001;
 const BASE_URL = process.env.BASE_URL || 'http://localhost:' + PORT;
